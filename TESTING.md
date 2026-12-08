@@ -4,10 +4,19 @@ Never record a result that was not observed. Status per item: implemented / comp
 
 ## Build commands
 
-Wii U (devkitPro installed, `DEVKITPRO=/opt/devkitpro`):
+Reference build: GitHub Actions `build.yml` in the `devkitpro/devkitppc:latest` Linux container (same as upstream).
 
+Local build on macOS (devkitPro pacman install). Needs `/opt/devkitpro/tools/bin` on PATH (a new terminal gets it from
+`/etc/paths.d`) and CMake (`python3 -m pip install --user cmake`, then `~/Library/Python/3.9/bin` on PATH):
+
+    export DEVKITPRO=/opt/devkitpro DEVKITPPC=/opt/devkitpro/devkitPPC WUT_ROOT=/opt/devkitpro/wut
+    export PATH="/opt/devkitpro/tools/bin:$HOME/Library/Python/3.9/bin:$PATH"
     tools/build-deps.sh      # once; builds FFmpeg-wiiu, libsmb2, SDL2, libmocha into deps/install
-    make -j"$(sysctl -n hw.ncpu)"   # -> coffeeflix.wuhb, coffeeflix.rpx
+    PK=$(/opt/devkitpro/portlibs/wiiu/bin/powerpc-eabi-pkg-config --libs --static SDL2_ttf SDL2_image libcurl jansson libzip)
+    make -j8 LIBS="-lavformat -lavcodec -lswresample -lswscale -lavutil -lsmb2 -lmocha $PK -lharfbuzz -lfreetype \
+      -ltinyxml2 -lgif -ljpeg -lbrotlidec -lbrotlicommon -lmbedtls -lmbedx509 -lmbedcrypto -lz -lwut -lm"
+
+The `LIBS` override is a macOS-only workaround (KNOWN_ISSUES #12); plain `make` links on Linux/CI.
 
 Docker alternative: `tools/docker-build.sh`.
 Desktop preview (needs Homebrew libraries listed in desktop.mk): `make -f desktop.mk run`.
@@ -32,5 +41,9 @@ Before you start: the baseline build **is CoffeeFlix** and uses `sd:/wiiu/apps/c
 
 | Date | Revision | Environment | Test | Result |
 |---|---|---|---|---|
-| — | ad27985 | — | Baseline build | Not attempted (toolchain missing) |
+| 2026-12-08 | bdd62f7 (`v2.6.0-12`; source identical to upstream ad27985) | macOS 15.7.9 x86_64, devkitPPC GCC 16.2.0, wut 1.9.2 | `tools/build-deps.sh` (all four libs) | Passed |
+| 2026-12-08 | bdd62f7 | same | `make` (plain) | **Failed at link**: undefined `hb_ft_font_create`, `hb_ft_font_set_load_flags` (KNOWN_ISSUES #12) |
+| 2026-12-08 | bdd62f7 | same | `make` with `LIBS` override above | **Compiled**: coffeeflix.wuhb 16,038,296 B, sha256 59fc0cc8…f5bb; rpx sha256 1f796788…5331 |
+| 2026-12-08 | bdd62f7 | TeaWii GitHub Actions, devkitpro/devkitppc:latest | `build.yml` (plain `make`) | **Compiled**: run 48072610406, artifact `coffeeflix-bdd62f7…` (wuhb, zip, tiramisu zip), expires 2027-03-08 |
+| 2026-12-05 | ad27985 | upstream GitHub Actions, devkitpro/devkitppc:latest | upstream `build.yml` | Passed (upstream run 47538379012) |
 | — | ad27985 | — | Wii U smoke test | Pending owner |
