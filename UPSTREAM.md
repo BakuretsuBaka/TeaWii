@@ -19,7 +19,8 @@
 
 ## Strategy
 
-- `master` of the fork stays identical to the baseline until Phase 1 lands; TeaWii work happens on topic branches and merges to `master`.
+- `master` is TeaWii's main line. Phase 0 added only docs, README, icon and CI cleanup; the source code on `master` stays identical to the baseline until Phase 1. Work happens on topic branches and merges to `master`.
+- `README.md` is TeaWii's own: on upstream merges keep ours.
 - Integration: `git fetch upstream`, branch `upstream-sync/<date>`, merge `upstream/master`, resolve conflicts **without restoring removed features**, build, run desktop tests and the hardware smoke test, then merge. Record each sync below.
 - Watch upstream for: `src/player/*`, `src/platform/wiiu/*`, `src/core/http*`, `src/services/hls*`, `src/gfx/*`, `tools/build-deps.sh`, `tools/patches/*`, `content/cacert.pem`, security fixes.
 - Ignore upstream changes to removed features, the feature board, website and release automation.
