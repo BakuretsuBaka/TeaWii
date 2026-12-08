@@ -15,6 +15,8 @@ Desktop tests: `make -f desktop.mk -f tools/tests/<name>.mk <name>-tests`.
 
 ## Baseline smoke test on the Wii U (Aroma) — needs the owner
 
+The console is only available on weekends: collect every pending hardware check into one weekend run.
+
 Before you start: the baseline build **is CoffeeFlix** and uses `sd:/wiiu/apps/coffeeflix/`. If you have CoffeeFlix installed, copy that folder to your computer first and restore it afterwards. Do **not** accept an update prompt during the test (the built-in updater targets upstream releases).
 
 1. Copy `coffeeflix.wuhb` to `sd:/wiiu/apps/coffeeflix/`. Boot with Aroma; launch from the Wii U Menu. Note: launches? splash correct? time to Home screen.

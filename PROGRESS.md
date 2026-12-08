@@ -11,7 +11,7 @@ Done:
 Status of the Phase 0 gate:
 - Reproducible build: **not attempted** — devkitPro not installed on the dev Mac.
 - Architecture report: **done** (source reading only).
-- Baseline on Wii U: **pending owner** (procedure in TESTING.md).
+- Baseline on Wii U: **pending owner** (procedure in TESTING.md). The owner has no console on hand during the week; hardware tests are batched for weekends. Work proceeds on compile/desktop-verifiable steps meanwhile, and every hardware gate stays explicitly pending until then.
 
 Next:
 1. Owner installs devkitPro; run `tools/build-deps.sh` + `make`; record versions and outcome in TESTING.md/UPSTREAM.md.
