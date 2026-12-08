@@ -17,4 +17,4 @@ Next:
 1. ~~Install devkitPro and build~~ done 2026-12-08.
 2. Owner runs the baseline smoke test.
 3. Owner decides KNOWN_ISSUES #7 (profiles) and #8 (local SD playback).
-4. Then Phase 1: identity/updater first, then removals one feature per commit.
+4. Phase 1 starts only after the weekend baseline test (owner's decision, 2026-12-08). Then Phase 1: identity/updater first, then removals one feature per commit.
